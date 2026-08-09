@@ -23,6 +23,11 @@ Write a query to provide a statistics of the products purchased by productId. Us
 Find the list of clientips who have visited the URL "Buttercupgames.com" and rename the count as events.
 
 
+
+Documentations link:
+https://docs.splunk.com/Documentation/Splunk/8.2.6/Search/GetstartedwithSearch?ref=hk
+
 Do by yourself folks :
+
 
 ...
