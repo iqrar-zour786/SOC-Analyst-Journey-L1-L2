@@ -1,4 +1,4 @@
-SPLUNK QUERIES :
+SPLUNK QUERIES part 01
 
 
 Enter a search that returns all web application events that include a purchase action with a web status of 200
