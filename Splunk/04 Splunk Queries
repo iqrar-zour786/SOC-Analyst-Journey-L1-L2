@@ -1,4 +1,4 @@
-SPLUNK QUERIES part 2
+SPLUNK QUERIES part 02
 
 
 Create a table where columns will be action, Jsessionid, status and it will return all the products which were successfully processed and action=purchase.
