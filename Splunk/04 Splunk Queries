@@ -1,18 +1,29 @@
-SPLUNK QUERIES part 02
+SPLUNK QUERIES part 02 with ( solutions )
+
 
 
 Create a table where columns will be action, Jsessionid, status and it will return all the products which were successfully processed and action=purchase.
+ans = index="test" sourcetype="access_combined_wcookie" "action=purchase" status=200 | table action, JSESSIONID, status
+
 
 Write a query to search, which returns all web application events that include a purchase action and visualize the products statistics with the help of Splunk
+ans= index="test" sourcetype="access_combined_wcookie" "action=purchase" status=200 | stats count by productId
+
 
 Session IDs are called "UserSessions" in the marketing data. Rename JSESSIONID so that your report matches the marketing data
+ans= index="test" sourcetype="access_combined_wcookie" "action=purchase" | table JSESSIONID | rename JSESSIONID as usersession
+
 
 Remove the duplicate Usersessions
+ans= index="test" sourcetype="access_combined_wcookie" "action=purchase" | dedup JSESSIONID |table JSESSIONID | rename JSESSIONID as usersession
+
 
 Use the top command to find the best-selling productIds for all time.
+and= index="test" sourcetype="access_combined_wcookie" "action=purchase" | top productId
+
 
 Use a command to find worst selling procductIDs
-
+ans= index="test" sourcetype="access_combined_wcookie" "action=purchase" | rare productId
 
 Practice more
 
