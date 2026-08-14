@@ -63,4 +63,4 @@ DevOps observability with distributed tracing
 Strengths & Considerations
 Strengths: Extremely flexible data ingestion, powerful SPL, massive ecosystem of apps, strong security focus.
 Considerations: Licensing is volume-based (per GB indexed), which can get expensive at scale. Query performance depends heavily on indexing strategy and hardware.
-
+...
