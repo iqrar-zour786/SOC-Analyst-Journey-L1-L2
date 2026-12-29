@@ -1,0 +1,40 @@
+What FakeGPT is about ?
+
+The lab falls under the Malware Analysis category, with MITRE tactics covering Credential Access, Collection, Command and Control, and Exfiltration,
+and the scenario presents your team being alerted to suspicious activity on the organization's network. chickenloner.github.io
+The core of the challenge revolves around a malicious browser extension packaged as a .crx file, made up of files like app.js, crypto.js, an image file,
+and a loader.js — this is the key detail: FakeGPT simulates a fake ChatGPT browser extension used as malware delivery
+
+
+The theory behind this kind of attack 
+
+Malicious browser extensions as an attack vector
+Attackers often clone or impersonate popular AI tools (ChatGPT extensions were a real, widely-reported campaign in 2023-2024) because:
+Users trust "productivity" extensions and install them without much scrutiny
+Extensions get broad permissions (read/modify all page data, access cookies, intercept form inputs)
+They bypass traditional endpoint AV since they run inside the browser, not as a standalone executable
+
+
+Why the file structure matters
+
+loader.js — typically the entry point, often minimal/obfuscated, whose job is just to pull in the real payload
+app.js — usually where the actual malicious logic lives (credential theft, cookie theft, form-grabbing)
+crypto.js — commonly used to decrypt a C2 configuration or encode stolen data before exfiltration — this ties into your Base64/encoding practice directly,
+since these scripts often Base64 or XOR-encode strings to avoid simple static detection
+Image files (like the GIF mentioned) can sometimes be used for steganography or just as a decoy/icon to look legitimate
+
+
+The kill chain this maps to (MITRE ATT&CK)
+
+Credential Access — stealing saved passwords, session cookies, or autofill data from the browser
+Collection — gathering browsing data, clipboard content, or form inputs
+Command and Control — the extension phoning home to an attacker server for instructions or to receive updates
+Exfiltration — sending the stolen data out, often disguised as normal-looking traffic (another reason decoding suspicious strings matters)
+
+
+For practice:
+
+FakeGPT Blue Team Lab
+https://cyberdefenders.org/blueteam-ctf-challenges/achievements/iqrarzour41/fakegpt/
+
+https://cyberdefenders.org/tracks/malware-analysis/
